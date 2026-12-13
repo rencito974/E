@@ -109,7 +109,7 @@ end
 -- train at the SAME instant - however late the dungeon makes us. Only the named
 -- leader publishes; MUGEN_SIGNAL_LEADER must match LEADER_NAME in the alt script.
 local MUGEN_SIGNAL_FILE   = "FireHub/PJS/mugen_board_signal.txt"
-local MUGEN_SIGNAL_LEADER = "artu2"   -- account that publishes the board signal
+local MUGEN_SIGNAL_LEADER = ""   -- account that publishes the board signal
 local MUGEN_SIGNAL_LEAD   = 4          -- secs between publishing and boarding (time for alts to sync in)
 local function publishMugenBoard()
     if client.Name:lower() ~= MUGEN_SIGNAL_LEADER:lower() then return end
