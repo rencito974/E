@@ -3084,7 +3084,7 @@ Tabs["Settings"]:AddToggle("tAutoExec", {
 
 Tabs["Settings"]:AddToggle("tHopHackers", {
     Title = "Avoid Hacker Servers";
-    Description = "If someone else is using CloudHub in the server, automatically change server",
+    Description = "If someone else is using FireHub in the server, automatically change server",
         Default = false;
 }):OnChanged(function(Value)
     if Value then
@@ -3880,10 +3880,14 @@ end
 
 
 pcall(function()
+    if not isfile("FireHub/logo.png") then
+        local png = game:HttpGet("https://raw.githubusercontent.com/rencito974/E/main/logo.png")
+        if png:sub(2, 4) == "PNG" then writefile("FireHub/logo.png", png) end
+    end
     client.PlayerGui.text_notification:Fire({
-        Profile_Image = getcustomasset("CloudHub/logo.webp");
-        custom_image_size = UDim2.fromScale(1.2, 1.0);
-        Text = "<AnimateStepFrequency=2><AnimateStepTime=.002><TextScale=.288><AnimateStyle=Rainbow>Welcome to CloudHub\nJoin discord for support<AnimateStyle=/><TextScale=/><AnimateStepTime=/><AnimateStepFrequency=/>";
+        Profile_Image = getcustomasset("FireHub/logo.png");
+        custom_image_size = UDim2.fromScale(1, 1);
+        Text = "<AnimateStepFrequency=2><AnimateStepTime=.002><TextScale=.288><AnimateStyle=Rainbow>Welcome to FireHub\nJoin discord for support<AnimateStyle=/><TextScale=/><AnimateStepTime=/><AnimateStepFrequency=/>";
         Duration = 10;
     })
 end)
